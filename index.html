@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>席状況 Monitor</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="monitor-layout">
+    <aside class="monitor-side">
+      <div class="event-info">
+        <p class="event-label">EVENT</p>
+        <h1 id="event-name">Seat Monitor</h1>
+        <p class="current-time" id="current-time">--:--:--</p>
+      </div>
+
+      <div class="summary-block">
+        <div class="summary-cell">
+          <span class="summary-label">合計</span>
+          <span class="summary-value" id="summary-total">-</span>
+        </div>
+        <div class="summary-cell">
+          <span class="summary-label">空席</span>
+          <span class="summary-value" id="summary-available">-</span>
+        </div>
+        <div class="summary-cell">
+          <span class="summary-label">予約済</span>
+          <span class="summary-value" id="summary-reserved">-</span>
+        </div>
+        <div class="summary-cell">
+          <span class="summary-label">使用禁止</span>
+          <span class="summary-value" id="summary-disabled">-</span>
+        </div>
+        <div class="summary-cell rate">
+          <span class="summary-label">予約率</span>
+          <span class="summary-value" id="summary-rate">-%</span>
+        </div>
+      </div>
+
+      <div class="connection">
+        <span class="dot" id="stream-dot" aria-hidden="true"></span>
+        <span id="stream-status">接続待ち</span>
+        <span class="updated-at">更新: <span id="updated-at">-</span></span>
+      </div>
+
+      <div class="history-block">
+        <h2>最近の予約</h2>
+        <ul class="history-list" id="history-list" aria-live="polite"></ul>
+      </div>
+    </aside>
+
+    <main class="monitor-main">
+      <div class="stage" aria-hidden="true">STAGE</div>
+      <div class="seat-grid" id="seat-grid" role="grid" aria-label="座席状況"></div>
+    </main>
+  </div>
+
+  <script src="./config.js" onerror="console.info('config.js が未設定です。config.example.js を参考にしてください。')"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
